@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formulário de Candidatura – Motorista de Caminhão | Elite do Asfalto</title>
+  <meta name="description" content="Formulário profissional de candidatura para Motorista de Caminhão na AMAGGI, com conformidade LGPD e campos específicos do setor.">
+  <meta name="theme-color" content="#0a6e50">
+  <link rel="icon" href="./elite.png?v=1" type="image/png" sizes="any">
+  <link rel="icon" href="./elite.png?v=1" type="image/png" sizes="32x32">
+  <link rel="icon" href="./elite.png?v=1" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="./elite.png?v=1">
+  <link rel="shortcut icon" href="./elite.png?v=1" type="image/png">
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="%230a6e50"/><text x="50%25" y="56%25" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="36" fill="%23ffffff">E</text></svg>'>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #e9f6f1;
+      --panel: #ffffff;
+      --text: #0b1f17;
+      --muted: #5b6b65;
+      --primary: #0a6e50;
+      --primary-contrast: #ffffff;
+      --danger: #b91c1c;
+      --border: #e5e7eb;
+      --accent: #15a57a;
+      --gradient-start: #0a6e50;
+      --gradient-end: #12b886;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(160deg, rgba(10,110,80,0.12), rgba(18,184,134,0.12)) fixed, var(--bg);
+      color: var(--text);
+    }
+    .app-bar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      height: 56px;
+      padding: 0 16px;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      color: var(--primary-contrast);
+      box-shadow: 0 2px 6px rgba(16,24,40,0.16);
+    }
+    .app-bar img {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #fff;
+      border: none;
+    }
+    .app-bar-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .app-frame {
+      max-width: none;
+      margin: 8px 5% 32px;
+      padding: 0;
+    }
+    .container {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 12px 0 16px;
+    }
+    .brand img {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: none;
+      background: #fff;
+    }
+    .brand h1 {
+      font-size: 20px;
+      margin: 0;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .card {
+      background: var(--panel);
+      border: none;
+      border-radius: 12px;
+      box-shadow: 0 6px 16px rgba(16, 24, 40, 0.12);
+      padding: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 16px;
+    }
+    .full { grid-column: 1 / -1; }
+    .section {
+      margin-top: 28px;
+      padding-top: 24px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      box-shadow: inset 0 0 0 1px var(--border);
+      transition: box-shadow .15s ease;
+    }
+    textarea { min-height: 96px; resize: vertical; }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      box-shadow: inset 0 0 0 1px var(--accent), 0 0 0 3px rgba(21,165,122,0.15);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .checkbox-group, .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .uploads {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    .upload-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    input[type="file"] {
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      background: #fff;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+    .privacy {
+      background: #f0faf6;
+      border: none;
+      color: #0e5135;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .actions {
+      margin-top: 24px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .05s ease, box-shadow .15s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      color: var(--primary-contrast);
+      box-shadow: 0 2px 6px rgba(16,24,40,.18);
+    }
+    .btn-primary:hover { opacity: 0.95; }
+    .btn-primary:active { transform: translateY(1px); }
+    .required { color: var(--danger); margin-left: 2px; }
+    .error {
+      color: var(--danger);
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    .progress {
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 6px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gradient-start), var(--gradient-end));
+      transition: width .2s ease;
+    }
+    .wizard-status {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    #wizardControls { justify-content: space-between; }
+    .header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .small {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 1000;
+      transition: opacity .3s ease;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+    .splash-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 16px;
+      object-fit: contain;
+      box-shadow: 0 10px 30px rgba(16,24,40,0.15);
+      animation: iconPop .6s ease both;
+    }
+    @keyframes iconPop {
+      0% { transform: scale(.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .spinner {
+      width: 32px;
+      height: 32px;
+      border: 3px solid #e5e7eb;
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (max-width: 760px) {
+      .grid, .grid-3, .grid-4, .uploads, .checkbox-group, .radio-group {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="splashScreen" class="overlay">
+    <img class="splash-icon" src="./elite.png?v=1" alt="Elite do Asfalto">
+    <div class="spinner"></div>
+    <div class="small">Carregando aplicativo…</div>
+  </div>
+  <div class="app-bar">
+    <img src="./elite.png?v=1" alt="Elite do Asfalto">
+    <div class="app-bar-title">Elite do Asfalto • Motorista de Caminhão</div>
+  </div>
+  <div class="app-frame">
+    <div class="container">
+    <div class="brand">
+      <img src="./elite.png?v=1" alt="Elite do Asfalto">
+      <div>
+        <h1>Elite do Asfalto</h1>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="header">
+        <h2>Formulário de Candidatura – Motorista de Caminhão</h2>
+        <div class="small">Data da candidatura: <span id="dataCandidaturaLabel"></span></div>
+      </div>
+      <div class="wizard-status">
+        <div id="wizardLabel" class="small"></div>
+        <div class="progress"><div id="wizardBar" class="progress-bar"></div></div>
+      </div>
+      <div class="actions" id="wizardControls">
+        <button type="button" id="prevBtn" class="btn">Anterior</button>
+        <button type="button" id="nextBtn" class="btn btn-primary">Próxima</button>
+      </div>
+
+      <div class="privacy">
+        A Elite do Asfalto valoriza a transparência, a sustentabilidade e o respeito às leis. Todas as informações fornecidas neste formulário são confidenciais e tratadas exclusivamente para fins de recrutamento, em conformidade com a Lei Geral de Proteção de Dados (LGPD – Lei nº 13.709/2018). Forneça dados verdadeiros e completos — qualquer omissão, falsidade ou inconsistência pode resultar em desclassificação imediata ou rescisão por justa causa, se contratado.
+      </div>
+
+      <div id="formView">
+      <form id="formCandidatura" novalidate>
+        <input type="hidden" name="empresa" value="Elite do Asfalto">
+
+        <div class="section" data-step="4">
+          <div class="section-title">4. Dados Pessoais</div>
+          <div class="grid">
+            <div class="full">
+              <label>Nome completo<span class="required">*</span></label>
+              <input type="text" name="nome" id="nome" required>
+            </div>
+            <div>
+              <label>CPF<span class="required">*</span></label>
+              <input type="text" name="cpf" id="cpf" inputmode="numeric" placeholder="000.000.000-00" required>
+            </div>
+            <div>
+              <label>Data de nascimento<span class="required">*</span></label>
+              <input type="date" name="data_nascimento" id="data_nascimento" required>
+            </div>
+            <div>
+              <label>Estado civil<span class="required">*</span></label>
+              <select name="estado_civil" id="estado_civil" required>
+                <option value="">Selecione</option>
+                <option>Solteiro(a)</option>
+                <option>Casado(a)</option>
+                <option>Divorciado(a)</option>
+                <option>Viúvo(a)</option>
+                <option>União estável</option>
+              </select>
+            </div>
+            <div>
+              <label>Número de dependentes</label>
+              <input type="number" name="dependentes" id="dependentes" min="0" max="10" value="0">
+            </div>
+          </div>
+          <div class="grid-4">
+            <div>
+              <label>Rua/Avenida<span class="required">*</span></label>
+              <input type="text" name="logradouro" id="logradouro" required>
+            </div>
+            <div>
+              <label>Número<span class="required">*</span></label>
+              <input type="text" name="numero" id="numero" required>
+            </div>
+            <div>
+              <label>Complemento</label>
+              <input type="text" name="complemento" id="complemento">
+            </div>
+            <div>
+              <label>Bairro<span class="required">*</span></label>
+              <input type="text" name="bairro" id="bairro" required>
+            </div>
+            <div>
+              <label>Cidade<span class="required">*</span></label>
+              <input type="text" name="cidade" id="cidade" required>
+            </div>
+            <div>
+              <label>UF<span class="required">*</span></label>
+              <select name="uf" id="uf" required>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option><option selected>MT</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option>
+                <option>MA</option><option>MG</option><option>MS</option><option>PA</option><option>PB</option>
+                <option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option>
+              </select>
+            </div>
+            <div>
+              <label>CEP<span class="required">*</span></label>
+              <input type="text" name="cep" id="cep" inputmode="numeric" placeholder="00000-000" required>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label>Celular (com WhatsApp)<span class="required">*</span></label>
+              <input type="tel" name="celular" id="celular" placeholder="(00) 00000-0000" required>
+            </div>
+            <div>
+              <label>Telefone fixo</label>
+              <input type="tel" name="telefone" id="telefone" placeholder="(00) 0000-0000">
+            </div>
+            <div class="full">
+              <label>E-mail<span class="required">*</span></label>
+              <input type="email" name="email" id="email" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-step="1">
+          <div class="section-title">1. Documentos e Habilitação</div>
+          <div class="grid">
+            <div>
+              <label>Número da CNH<span class="required">*</span></label>
+              <input type="text" name="cnh_numero" id="cnh_numero" required>
+            </div>
+            <div>
+              <label>Categoria da CNH<span class="required">*</span></label>
+              <select name="cnh_categoria" id="cnh_categoria" required>
+                <option value="">Selecione</option>
+                <option>C</option><option>D</option><option>E</option>
+              </select>
+            </div>
+            <div>
+              <label>Validade da CNH<span class="required">*</span></label>
+              <input type="date" name="cnh_validade" id="cnh_validade" required>
+            </div>
+            <div>
+              <label>Pontos na CNH atualmente<span class="required">*</span></label>
+              <input type="number" name="cnh_pontos" id="cnh_pontos" min="0" max="40" required>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label>Exame toxicológico nos últimos 180 dias?<span class="required">*</span></label>
+              <div class="radio-group">
+                <label class="option"><input type="radio" name="toxico" value="Sim" required> Sim</label>
+                <label class="option"><input type="radio" name="toxico" value="Não" required> Não</label>
+              </div>
+              <div id="toxicoDetalhes" style="display:none; margin-top:10px;">
+                <div class="grid">
+                  <div>
+                    <label>Data do exame</label>
+                    <input type="date" name="toxico_data" id="toxico_data">
+                  </div>
+                  <div>
+                    <label>Laboratório/Instituição</label>
+                    <input type="text" name="toxico_laboratorio" id="toxico_laboratorio">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label>Possui curso MOPP válido?</label>
+              <div class="radio-group">
+                <label class="option"><input type="radio" name="mopp" value="Sim"> Sim</label>
+                <label class="option"><input type="radio" name="mopp" value="Não"> Não</label>
+              </div>
+              <div id="moppDetalhes" style="display:none; margin-top:10px;">
+                <div class="grid">
+                  <div>
+                    <label>Data de emissão</label>
+                    <input type="date" name="mopp_emissao" id="mopp_emissao">
+                  </div>
+                  <div>
+                    <label>Validade</label>
+                    <input type="date" name="mopp_validade" id="mopp_validade">
+                  </div>
+                  <div class="full">
+                    <label>Instituição</label>
+                    <input type="text" name="mopp_instituicao" id="mopp_instituicao">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="full">
+            <label>Outros cursos/certificações relevantes</label>
+            <textarea name="cursos" id="cursos" placeholder="Ex.: direção defensiva, transporte de grãos, NR-35, primeiros socorros (incluir datas e instituições)"></textarea>
+          </div>
+        </div>
+
+        <div class="section" data-step="2">
+          <div class="section-title">2. Experiência Profissional</div>
+          <div class="grid">
+            <div>
+              <label>Tempo total como motorista profissional (anos)<span class="required">*</span></label>
+              <input type="number" name="tempo_total" id="tempo_total" min="0" required>
+            </div>
+            <div>
+              <label>Tempo como motorista de caminhão pesado (anos)<span class="required">*</span></label>
+              <input type="number" name="tempo_pesado" id="tempo_pesado" min="0" required>
+            </div>
+          </div>
+          <div class="full">
+            <label>Tipos de veículos e implementos que já conduziu<span class="required">*</span></label>
+            <div class="checkbox-group" id="tiposVeiculos">
+              <label class="option"><input type="checkbox" name="veiculos[]" value="Truck/Toco"> Truck / Toco</label>
+              <label class="option"><input type="checkbox" name="veiculos[]" value="Carreta simples (2 eixos)"> Carreta simples (2 eixos)</label>
+              <label class="option"><input type="checkbox" name="veiculos[]" value="Bi-trem/Romeu e Julieta"> Bi-trem / Romeu e Julieta</label>
+              <label class="option"><input type="checkbox" name="veiculos[]" value="Carreta graneleira"> Carreta graneleira</label>
+              <label class="option"><input type="checkbox" name="veiculos[]" value="Tanque"> Tanque (combustível ou grãos líquidos)</label>
+              <label class="option"><input type="checkbox" name="veiculos[]" value="Sider/Baú"> Sider / Baú</label>
+              <div class="option"><input type="text" name="veiculo_outro" id="veiculo_outro" placeholder="Outro (descreva)"></div>
+            </div>
+            <div id="veiculosErro" class="error" style="display:none;">Selecione pelo menos um tipo de veículo.</div>
+          </div>
+          <div class="full">
+            <label>Principais rotas/regiões de atuação recente</label>
+            <textarea name="rotas" id="rotas" placeholder="Ex.: MT, GO, PA, RO, interestadual Norte/Centro-Oeste"></textarea>
+          </div>
+          <div class="section">
+            <div class="section-title">Última empresa</div>
+            <div class="grid">
+              <div class="full">
+                <label>Nome da empresa</label>
+                <input type="text" name="empresa_ultima_nome" id="empresa_ultima_nome">
+              </div>
+              <div>
+                <label>Período: início</label>
+                <input type="month" name="empresa_ultima_inicio" id="empresa_ultima_inicio">
+              </div>
+              <div>
+                <label>Período: fim</label>
+                <input type="month" name="empresa_ultima_fim" id="empresa_ultima_fim">
+              </div>
+              <div class="full">
+                <label>Tipo de carga principal</label>
+                <input type="text" name="empresa_ultima_carga" id="empresa_ultima_carga" placeholder="Ex.: soja, milho, fertilizantes">
+              </div>
+              <div class="full">
+                <label>Motivo da saída</label>
+                <input type="text" name="empresa_ultima_motivo" id="empresa_ultima_motivo">
+              </div>
+            </div>
+          </div>
+          <div class="section">
+            <div class="section-title">Empresa anterior (opcional)</div>
+            <div class="grid">
+              <div class="full">
+                <label>Nome da empresa</label>
+                <input type="text" name="empresa_anterior_nome" id="empresa_anterior_nome">
+              </div>
+              <div>
+                <label>Período: início</label>
+                <input type="month" name="empresa_anterior_inicio" id="empresa_anterior_inicio">
+              </div>
+              <div>
+                <label>Período: fim</label>
+                <input type="month" name="empresa_anterior_fim" id="empresa_anterior_fim">
+              </div>
+              <div class="full">
+                <label>Tipo de carga principal</label>
+                <input type="text" name="empresa_anterior_carga" id="empresa_anterior_carga">
+              </div>
+              <div class="full">
+                <label>Motivo da saída</label>
+                <input type="text" name="empresa_anterior_motivo" id="empresa_anterior_motivo">
+              </div>
+            </div>
+          </div>
+          <div class="full">
+            <label>Já sofreu acidente de trânsito com culpa nos últimos 5 anos?<span class="required">*</span></label>
+            <div class="radio-group">
+              <label class="option"><input type="radio" name="acidente_culpa" value="Sim" required> Sim</label>
+              <label class="option"><input type="radio" name="acidente_culpa" value="Não" required> Não</label>
+            </div>
+            <div id="acidenteDetalhes" style="display:none; margin-top:10px;">
+              <label>Descreva brevemente</label>
+              <textarea name="acidente_desc" id="acidente_desc" placeholder="Data, tipo, responsabilidade, consequência"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-step="3">
+          <div class="section-title">3. Disponibilidade e Pretensão</div>
+          <div class="full">
+            <label>Disponibilidade para viagens<span class="required">*</span></label>
+            <div class="checkbox-group" id="disponibilidades">
+              <label class="option"><input type="checkbox" name="disp[]" value="Viagens regionais (até 500 km)"> Viagens regionais (até 500 km)</label>
+              <label class="option"><input type="checkbox" name="disp[]" value="Viagens interestaduais (CO, Norte, Sudeste)"> Viagens interestaduais (Centro-Oeste, Norte, Sudeste)</label>
+              <label class="option"><input type="checkbox" name="disp[]" value="Viagens longas (> 1.000 km)"> Viagens longas (> 1.000 km)</label>
+              <label class="option"><input type="checkbox" name="disp[]" value="Turnos noturnos/madrugada"> Turnos noturnos / madrugada</label>
+              <label class="option"><input type="checkbox" name="disp[]" value="Escalas 5x2/5x1/6x1 ou revezamento"> Escalas 5×2, 5×1, 6×1 ou revezamento</label>
+            </div>
+            <div id="dispErro" class="error" style="display:none;">Selecione pelo menos uma disponibilidade.</div>
+          </div>
+          <div class="grid">
+            <div>
+              <label>Pretensão salarial líquida mensal (R$)<span class="required">*</span></label>
+              <input type="text" name="pretensao" id="pretensao" placeholder="4.200,00" required>
+              <div class="hint">Formato: 0.000,00</div>
+            </div>
+            <div>
+              <label>Benefícios prioritários para você</label>
+              <div class="checkbox-group">
+                <label class="option"><input type="checkbox" name="beneficios[]" value="Vale-alimentação/refeição"> Vale-alimentação / refeição</label>
+                <label class="option"><input type="checkbox" name="beneficios[]" value="Plano de saúde/odontológico"> Plano de saúde / odontológico</label>
+                <label class="option"><input type="checkbox" name="beneficios[]" value="Seguro de vida"> Seguro de vida</label>
+                <label class="option"><input type="checkbox" name="beneficios[]" value="Auxílio-creche"> Auxílio-creche</label>
+                <div class="option"><input type="text" name="beneficio_outro" id="beneficio_outro" placeholder="Outros (descreva)"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-step="5">
+          <div class="section-title">5. Anexos</div>
+          <div class="uploads">
+            <div class="upload-item">
+              <label>Foto 3×4 recente<span class="required">*</span></label>
+              <input type="file" name="foto" id="foto" accept="image/png,image/jpeg" required>
+              <div class="hint">JPG/PNG, até 2MB</div>
+            </div>
+            <div class="upload-item">
+              <label>CNH (frente e verso)<span class="required">*</span></label>
+              <input type="file" name="cnh_upload" id="cnh_upload" accept="image/*,application/pdf" required>
+            </div>
+            <div class="upload-item">
+              <label>Comprovante de residência (até 90 dias)<span class="required">*</span></label>
+              <input type="file" name="residencia_upload" id="residencia_upload" accept="image/*,application/pdf" required>
+            </div>
+            <div class="upload-item">
+              <label>Certificado MOPP (se possuir)</label>
+              <input type="file" name="mopp_upload" id="mopp_upload" accept="image/*,application/pdf">
+            </div>
+            <div class="upload-item">
+              <label>Laudo de exame toxicológico recente</label>
+              <input type="file" name="toxico_upload" id="toxico_upload" accept="image/*,application/pdf">
+            </div>
+            <div class="upload-item">
+              <label>Currículo atualizado (PDF ou Word)</label>
+              <input type="file" name="curriculo_upload" id="curriculo_upload" accept="application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+            </div>
+          </div>
+        </div>
+
+        <div class="section" data-step="6">
+          <div class="section-title">6. Declaração Final e Envio</div>
+          <div class="full">
+            <div class="privacy">
+            Declaro, sob as penas da lei, que as informações prestadas são verdadeiras e completas. Estou ciente de que qualquer falsidade ou omissão pode implicar desclassificação imediata ou rescisão por justa causa. Autorizo a Elite do Asfalto a consultar DETRAN, referências profissionais, histórico de condução, SERASA e realizar exames admissionais (incluindo o toxicológico), conforme normas vigentes.
+            </div>
+          </div>
+          <div class="full" style="margin-top:10px;">
+            <label class="option"><input type="checkbox" name="concordo" id="concordo" required> Li e concordo integralmente com a declaração acima<span class="required">*</span></label>
+          </div>
+          <div class="grid">
+            <div class="full">
+              <label>Assinatura digital</label>
+              <input type="text" name="assinatura" id="assinatura" placeholder="Repita seu nome completo" required>
+              <div class="hint">Digite seu nome completo novamente para validar como assinatura eletrônica.</div>
+            </div>
+          </div>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Enviar candidatura para a Elite do Asfalto</button>
+          </div>
+        </div>
+      </form>
+      </div>
+      <div id="submittedView" style="display:none;">
+        <div class="privacy">
+          Obrigado por candidatar-se à Elite do Asfalto! Recebemos sua inscrição com sucesso. Nossa equipe de Recursos Humanos analisará seu perfil e entrará em contato em até 7 dias úteis, caso haja compatibilidade com nossas vagas atuais de motorista. Acompanhe seu e-mail e WhatsApp. Boa sorte!
+        </div>
+        <div class="section">
+          <div class="section-title">Resumo da candidatura</div>
+          <div id="submittedSummary"></div>
+        </div>
+      </div>
+      <div id="processingScreen" class="overlay" style="display:none;">
+        <img class="splash-icon" src="elite.png" alt="Elite do Asfalto">
+        <div class="spinner"></div>
+        <div class="small">Estamos analisando seus dados…</div>
+      </div>
+      <div id="finalView" style="display:none;">
+        <div class="privacy">
+          Obrigado por se cadastrar na vaga de Motorista! Aguarde alguns dias: a empresa entrará em contato por e-mail ou WhatsApp com os próximos passos.
+        </div>
+      </div>
+    </div>
+
+ 
+
+    <div class="footer"></div>
+  </div>
+  </div>
+
+  <script>
+    const pad2 = (n) => String(n).padStart(2, '0');
+    const hojeISO = () => {
+      const d = new Date();
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    };
+    const form = document.getElementById('formCandidatura');
+    const formView = document.getElementById('formView');
+    const submittedView = document.getElementById('submittedView');
+    const splashScreen = document.getElementById('splashScreen');
+    const processingScreen = document.getElementById('processingScreen');
+    const finalView = document.getElementById('finalView');
+    const submittedSummary = document.getElementById('submittedSummary');
+    const dataCandidaturaLabel = document.getElementById('dataCandidaturaLabel');
+    const cpf = document.getElementById('cpf');
+    const cep = document.getElementById('cep');
+    const celular = document.getElementById('celular');
+    const telefone = document.getElementById('telefone');
+    const pretensao = document.getElementById('pretensao');
+    const tiposVeiculos = document.getElementById('tiposVeiculos');
+    const veiculosErro = document.getElementById('veiculosErro');
+    const disponibilidades = document.getElementById('disponibilidades');
+    const dispErro = document.getElementById('dispErro');
+    const toxicoRadios = document.querySelectorAll('input[name="toxico"]');
+    const toxicoDetalhes = document.getElementById('toxicoDetalhes');
+    const moppRadios = document.querySelectorAll('input[name="mopp"]');
+    const moppDetalhes = document.getElementById('moppDetalhes');
+    const acidenteRadios = document.querySelectorAll('input[name="acidente_culpa"]');
+    const acidenteDetalhes = document.getElementById('acidenteDetalhes');
+    const nome = document.getElementById('nome');
+    const assinatura = document.getElementById('assinatura');
+    const foto = document.getElementById('foto');
+    const cnh_upload = document.getElementById('cnh_upload');
+    const residencia_upload = document.getElementById('residencia_upload');
+    const curriculo_upload = document.getElementById('curriculo_upload');
+    const SUBMIT_KEY = 'elite_form_submitted';
+    const DATA_KEY = 'elite_form_data';
+    const DRAFT_KEY = 'amaggi_form_draft';
+    const STEP_KEY = 'amaggi_current_step';
+
+    dataCandidaturaLabel.textContent = new Date().toLocaleDateString('pt-BR');
+
+    setTimeout(() => {
+      splashScreen.classList.add('hidden');
+      setTimeout(() => { splashScreen.style.display = 'none'; }, 300);
+    }, 7000);
+
+    const setTodayDefaults = () => {
+      const today = hojeISO();
+      const dateInputs = document.querySelectorAll('input[type="date"]');
+      dateInputs.forEach(i => { if(!i.value) i.value = today; });
+    };
+    setTodayDefaults();
+
+    const onlyDigits = (s) => s.replace(/\D/g, '');
+    const maskCPF = (v) => {
+      v = onlyDigits(v).slice(0, 11);
+      if (v.length <= 3) return v;
+      if (v.length <= 6) return v.replace(/(\d{3})(\d+)/, '$1.$2');
+      if (v.length <= 9) return v.replace(/(\d{3})(\d{3})(\d+)/, '$1.$2.$3');
+      return v.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4');
+    };
+    const maskCEP = (v) => {
+      v = onlyDigits(v).slice(0, 8);
+      if (v.length <= 5) return v;
+      return v.replace(/(\d{5})(\d{1,3})/, '$1-$2');
+    };
+    const maskCell = (v) => {
+      v = onlyDigits(v).slice(0, 11);
+      if (v.length <= 2) return '(' + v;
+      if (v.length <= 7) return v.replace(/(\d{2})(\d+)/, '($1) $2');
+      return v.replace(/(\d{2})(\d{5})(\d{1,4})/, '($1) $2-$3');
+    };
+    const maskPhone = (v) => {
+      v = onlyDigits(v).slice(0, 10);
+      if (v.length <= 2) return '(' + v;
+      if (v.length <= 6) return v.replace(/(\d{2})(\d+)/, '($1) $2');
+      return v.replace(/(\d{2})(\d{4})(\d{1,4})/, '($1) $2-$3');
+    };
+    const maskCurrencyBR = (v) => {
+      const digits = onlyDigits(v);
+      if (!digits) return '';
+      const int = digits.slice(0, Math.max(1, digits.length - 2));
+      const cents = digits.slice(-2).padStart(2, '0');
+      const intWithSep = int.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+      return intWithSep + ',' + cents;
+    };
+    cpf.addEventListener('input', (e) => { e.target.value = maskCPF(e.target.value); });
+    cep.addEventListener('input', (e) => { e.target.value = maskCEP(e.target.value); });
+    celular.addEventListener('input', (e) => { e.target.value = maskCell(e.target.value); });
+    telefone.addEventListener('input', (e) => { e.target.value = maskPhone(e.target.value); });
+    pretensao.addEventListener('input', (e) => { e.target.value = maskCurrencyBR(e.target.value); });
+
+    toxicoRadios.forEach(r => r.addEventListener('change', () => {
+      const show = document.querySelector('input[name="toxico"]:checked')?.value === 'Sim';
+      toxicoDetalhes.style.display = show ? 'block' : 'none';
+    }));
+    moppRadios.forEach(r => r.addEventListener('change', () => {
+      const show = document.querySelector('input[name="mopp"]:checked')?.value === 'Sim';
+      moppDetalhes.style.display = show ? 'block' : 'none';
+    }));
+    acidenteRadios.forEach(r => r.addEventListener('change', () => {
+      const show = document.querySelector('input[name="acidente_culpa"]:checked')?.value === 'Sim';
+      acidenteDetalhes.style.display = show ? 'block' : 'none';
+    }));
+
+    const sections = Array.from(document.querySelectorAll('.section[data-step]'));
+    const sectionsSorted = sections.sort((a, b) => Number(a.dataset.step) - Number(b.dataset.step));
+    const totalSteps = sectionsSorted.length;
+    const wizardLabel = document.getElementById('wizardLabel');
+    const wizardBar = document.getElementById('wizardBar');
+    const wizardControls = document.getElementById('wizardControls');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    let currentStep = 1;
+    let saveTimer;
+    const collectData = () => {
+      const data = {};
+      const elements = form.elements;
+      for (let i = 0; i < elements.length; i++) {
+        const el = elements[i];
+        const name = el.name;
+        if (!name) continue;
+        if (el.type === 'file') continue;
+        if (el.type === 'checkbox') {
+          if (!data[name]) data[name] = [];
+          if (el.checked) data[name].push(el.value);
+        } else if (el.type === 'radio') {
+          if (el.checked) data[name] = el.value;
+          else if (data[name] === undefined) data[name] = '';
+        } else {
+          data[name] = el.value;
+        }
+      }
+      return data;
+    };
+    const applyData = (data) => {
+      if (!data) return;
+      Object.keys(data).forEach((name) => {
+        const value = data[name];
+        const inputs = form.querySelectorAll('[name="' + name + '"]');
+        inputs.forEach((el) => {
+          if (el.type === 'file') return;
+          if (el.type === 'checkbox') {
+            el.checked = Array.isArray(value) && value.includes(el.value);
+          } else if (el.type === 'radio') {
+            el.checked = value === el.value;
+          } else {
+            el.value = value;
+          }
+        });
+      });
+    };
+    const updateStatus = () => {
+      const title = sectionsSorted[currentStep - 1]?.querySelector('.section-title')?.textContent || '';
+      if (wizardLabel) wizardLabel.textContent = 'Etapa ' + currentStep + ' de ' + totalSteps + (title ? ' • ' + title : '');
+      if (wizardBar) {
+        const pct = totalSteps > 1 ? Math.round((currentStep - 1) / (totalSteps - 1) * 100) : 100;
+        wizardBar.style.width = pct + '%';
+      }
+    };
+    const showStep = (n) => {
+      currentStep = Math.min(Math.max(n, 1), totalSteps);
+      sectionsSorted.forEach((s, idx) => { s.style.display = idx === currentStep - 1 ? 'block' : 'none'; });
+      if (wizardControls) wizardControls.style.display = currentStep === totalSteps ? 'none' : 'flex';
+      updateStatus();
+      localStorage.setItem(STEP_KEY, String(currentStep));
+    };
+    const saveDraft = () => {
+      const data = collectData();
+      localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+      updateStatus();
+      if (wizardLabel) wizardLabel.textContent = wizardLabel.textContent + ' • salvo às ' + new Date().toLocaleTimeString('pt-BR');
+    };
+    const scheduleSave = () => {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(saveDraft, 300);
+    };
+    form.addEventListener('input', scheduleSave);
+    form.addEventListener('change', scheduleSave);
+    if (prevBtn) prevBtn.addEventListener('click', () => { saveDraft(); showStep(currentStep - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { saveDraft(); showStep(currentStep + 1); });
+    const draftRaw = localStorage.getItem(DRAFT_KEY) || localStorage.getItem(DATA_KEY);
+    if (draftRaw) applyData(JSON.parse(draftRaw));
+    const startStep = parseInt(localStorage.getItem(STEP_KEY) || '1', 10);
+    showStep(startStep);
+
+    const hasAtLeastOneChecked = (container) => !!container.querySelector('input[type="checkbox"]:checked');
+
+    const validateFiles = () => {
+      const errors = [];
+      const max2MB = 2 * 1024 * 1024;
+      const max10MB = 10 * 1024 * 1024;
+      if (foto.files[0] && foto.files[0].size > max2MB) errors.push('A foto 3×4 deve ter no máximo 2MB.');
+      const checkSize = (input, label) => {
+        if (input.files[0] && input.files[0].size > max10MB) errors.push(label + ' deve ter no máximo 10MB.');
+      };
+      checkSize(cnh_upload, 'CNH (frente e verso)');
+      checkSize(residencia_upload, 'Comprovante de residência');
+      checkSize(curriculo_upload, 'Currículo');
+      return errors;
+    };
+
+    const validateConditional = () => {
+      const errors = [];
+      const toxico = document.querySelector('input[name="toxico"]:checked')?.value;
+      if (toxico === 'Sim') {
+        const d = document.getElementById('toxico_data').value;
+        const lab = document.getElementById('toxico_laboratorio').value.trim();
+        if (!d || !lab) errors.push('Informe data e laboratório do exame toxicológico.');
+      }
+      const mopp = document.querySelector('input[name="mopp"]:checked')?.value;
+      if (mopp === 'Sim') {
+        const e = document.getElementById('mopp_emissao').value;
+        const v = document.getElementById('mopp_validade').value;
+        const i = document.getElementById('mopp_instituicao').value.trim();
+        if (!e || !v || !i) errors.push('Informe emissão, validade e instituição do MOPP.');
+      }
+      const acidente = document.querySelector('input[name="acidente_culpa"]:checked')?.value;
+      if (acidente === 'Sim') {
+        const desc = document.getElementById('acidente_desc').value.trim();
+        if (!desc) errors.push('Descreva o acidente com culpa.');
+      }
+      return errors;
+    };
+
+    const validateSignature = () => {
+      const n = nome.value.trim();
+      const s = assinatura.value.trim();
+      if (!s) return ['Informe sua assinatura digital (nome completo).'];
+      if (n && s !== n) return ['A assinatura digital deve repetir exatamente o nome completo.'];
+      return [];
+    };
+
+    const showGroupError = (el, show, msgEl) => {
+      msgEl.style.display = show ? 'block' : 'none';
+    };
+
+    const renderSummary = () => {
+      const raw = localStorage.getItem(DATA_KEY);
+      if (!raw) return;
+      const data = JSON.parse(raw);
+      const fields = [
+        ['Nome completo', data.nome],
+        ['CPF', data.cpf],
+        ['Data de nascimento', data.data_nascimento],
+        ['Estado civil', data.estado_civil],
+        ['Celular', data.celular],
+        ['E-mail', data.email],
+        ['CNH (nº)', data.cnh_numero],
+        ['CNH (categoria)', data.cnh_categoria],
+        ['CNH (validade)', data.cnh_validade],
+        ['Pontos na CNH', data.cnh_pontos],
+        ['Exame toxicológico', data.toxico],
+        ['Curso MOPP', data.mopp],
+        ['Tempo motorista (anos)', data.tempo_total],
+        ['Tempo caminhão pesado (anos)', data.tempo_pesado],
+        ['Pretensão salarial (R$)', data.pretensao]
+      ];
+      const wrap = document.createElement('div');
+      wrap.className = 'grid';
+      fields.forEach(([label, value]) => {
+        if (value === undefined || value === '') return;
+        const item = document.createElement('div');
+        const l = document.createElement('label');
+        l.textContent = label;
+        const v = document.createElement('div');
+        v.textContent = Array.isArray(value) ? value.join(', ') : String(value);
+        item.appendChild(l);
+        item.appendChild(v);
+        wrap.appendChild(item);
+      });
+      submittedSummary.innerHTML = '';
+      submittedSummary.appendChild(wrap);
+    };
+
+    const lockIfSubmitted = () => {
+      const submitted = localStorage.getItem(SUBMIT_KEY) === '1';
+      if (submitted) {
+        formView.style.display = 'none';
+        finalView.style.display = 'block';
+      }
+    };
+    lockIfSubmitted();
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const errors = [];
+      const veiculosOk = hasAtLeastOneChecked(tiposVeiculos) || !!document.getElementById('veiculo_outro').value.trim();
+      showGroupError(tiposVeiculos, !veiculosOk, veiculosErro);
+      if (!veiculosOk) errors.push('Selecione ao menos um veículo.');
+      const dispOk = hasAtLeastOneChecked(disponibilidades);
+      showGroupError(disponibilidades, !dispOk, dispErro);
+      if (!dispOk) errors.push('Selecione ao menos uma disponibilidade.');
+      errors.push(...validateFiles());
+      errors.push(...validateConditional());
+      errors.push(...validateSignature());
+      const tt = parseFloat(document.getElementById('tempo_total').value || '0');
+      const tp = parseFloat(document.getElementById('tempo_pesado').value || '0');
+      if (tp > tt) errors.push('Tempo em caminhão pesado não pode ser maior que o tempo total.');
+      if (errors.length) {
+        alert('Corrija os itens antes de enviar:\n\n• ' + errors.join('\n• '));
+        return;
+      }
+      const dados = new FormData(form);
+      const payload = {};
+      dados.forEach((v, k) => {
+        if (payload[k] !== undefined) {
+          if (Array.isArray(payload[k])) payload[k].push(v);
+          else payload[k] = [payload[k], v];
+        } else {
+          payload[k] = v;
+        }
+      });
+      const cleaned = {};
+      Object.entries(payload).forEach(([k, v]) => {
+        if (v instanceof File) {
+          cleaned[k] = { name: v.name, type: v.type, size: v.size };
+        } else if (Array.isArray(v)) {
+          cleaned[k] = v.map(i => (i instanceof File ? { name: i.name, type: i.type, size: i.size } : i));
+        } else {
+          cleaned[k] = v;
+        }
+      });
+      localStorage.setItem(DATA_KEY, JSON.stringify(cleaned));
+      console.log('Candidatura pronta para envio:', cleaned);
+      formView.style.display = 'none';
+      processingScreen.style.display = 'flex';
+      setTimeout(() => {
+        processingScreen.style.display = 'none';
+        localStorage.setItem(SUBMIT_KEY, '1');
+        finalView.style.display = 'block';
+      }, 17000);
+    });
+  </script>
+</body>
+</html>
